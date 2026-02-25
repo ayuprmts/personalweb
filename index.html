@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayu P Sari | Educational Technology & HCI Researcher</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: 0.3s; }
+    a:hover { border-bottom: 1px solid #111827; }
+
+    header { border-bottom: 1px solid #e5e7eb; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    header .container {
+      padding-top: 64px;
+      padding-bottom: 48px;
+    }
+
+    h1 { font-size: 3rem; font-weight: 300; margin-bottom: 12px; }
+    h2 { font-size: 1.6rem; font-weight: 400; margin-bottom: 24px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; margin-top: 24px; }
+
+    p { margin-bottom: 14px; color: #374151; }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    nav { border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; background: white; z-index: 10; }
+
+    nav .container {
+      display: flex;
+      gap: 40px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      padding: 18px 0;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #6b7280;
+      border-bottom: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    nav button.active {
+      color: #111827;
+      border-bottom: 2px solid #111827;
+    }
+
+    main { padding: 64px 0; }
+    section { margin-bottom: 64px; }
+
+    .muted { color: #6b7280; font-size: 0.95rem; margin-top: -4px; margin-bottom: 8px; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: #f3f4f6;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+
+    .cv-box {
+      border: 1px solid #e5e7eb;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 24px;
+      background: #111827;
+      color: white;
+      font-size: 0.95rem;
+      border-radius: 4px;
+    }
+
+    footer {
+      border-top: 1px solid #e5e7eb;
+      margin-top: 80px;
+    }
+
+    footer .container {
+      padding: 32px;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <h1>Ayu P Sari</h1>
+    <div class="subtitle">
+      Computer Science Education | EdTech Developer | Gamification Researcher
+    </div>
+    <div class="contact">
+      <a href="mailto:ayupermatasari234@gmail.com">ayupermatasari234@gmail.com</a>
+      <a href="https://linkedin.com/in/ayuprmts" target="_blank">LinkedIn</a>
+      <span>Purwakarta, Indonesia</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <button class="tab-btn active" data-tab="about">About</button>
+    <button class="tab-btn" data-tab="research">Research & Experience</button>
+    <button class="tab-btn" data-tab="projects">Projects</button>
+    <button class="tab-btn" data-tab="publications">Publications</button>
+    <button class="tab-btn" data-tab="cv">CV & Skills</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div id="about" class="tab active">
+    <section>
+      <p>
+        I am a Bachelor of Education student in Information Systems and Technology at the <strong>Indonesia University of Education (UPI)</strong>. My focus lies at the intersection of Human-Computer Interaction (HCI) and pedagogy, specifically in the design and evaluation of gamified learning systems.
+      </p>
+      <p>
+        With a GPA of <strong>3.72/4.00</strong>, I have balanced academic excellence with practical experience in educational game development and international research training. I am passionate about how artificial intelligence and gamification can be leveraged to improve learner engagement and computational thinking.
+      </p>
+    </section>
+
+    <section>
+      <h2>Research Interests</h2>
+      <div class="tags">
+        <span class="tag">Computer Science Education (CSEDU)</span>
+        <span class="tag">Educational AI</span>
+        <span class="tag">Gamification & Game-Based Learning</span>
+        <span class="tag">HCI for Educational Technology</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <p><strong>B.Ed. in Information Systems and Technology</strong></p>
+      <p class="muted">Indonesia University of Education (UPI) | 2023 – 2027 (Expected)</p>
+      <ul>
+        <li>GPA: 3.72 / 4.00</li>
+        <li>Ranked 4th University in Indonesia for Computer Science & HCI</li>
+        <li>Relevant Coursework: HCI, Interactive Multimedia, Internet Programming, Software Engineering.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div id="research" class="tab">
+    <section>
+      <h2>Research Experience</h2>
+
+      <h3>SYAIR Program – Research Trainee</h3>
+      <p class="muted">University of Chicago (Remote) | Aug 2025 – Jan 2026</p>
+      <p>
+        Selected as one of the top 50 student researchers nationally under Prof. Haryadi Gunawi.
+      </p>
+      <ul>
+        <li>Reviewed 40+ papers from leading CSEDU conferences (AIED, SIGCSE, ICER).</li>
+        <li>Reproduced 5+ research articles in AI-assisted learning for Indonesian contexts.</li>
+        <li>Synthesized methodological patterns to inform future research directions in EdTech.</li>
+      </ul>
+
+      <h3>Research Assistant</h3>
+      <p class="muted">Indonesia University of Education | Mar 2025 – Nov 2025</p>
+      <ul>
+        <li>Supported projects in educational technology and learning analytics.</li>
+        <li>Validated Computational Thinking instruments through empirical procedures.</li>
+      </ul>
+
+      <h2>Work Experience</h2>
+      
+      <h3>Tutor Roblox Game Development</h3>
+      <p class="muted">Kodland | Aug 2024 – Present</p>
+      <ul>
+        <li>Delivering structured sessions on Lua scripting and game mechanics.</li>
+        <li>Fostering computational thinking and creativity in young learners.</li>
+      </ul>
+
+      <h3>Book Developer</h3>
+      <p class="muted">UPI x Axioo LMS UpMySkill | May 2025 – Jan 2026</p>
+      <ul>
+        <li>Led conceptualization of technology-oriented academic book frameworks.</li>
+        <li>Designed content architecture to ensure pedagogical effectiveness.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div id="projects" class="tab">
+    <section>
+      <h2>Selected Systems & Projects</h2>
+
+      <h3>Mission Grammar: Save the Kingdom</h3>
+      <p class="muted">Unity Game Developer | 2025</p>
+      <p>
+        A 2D platformer educational game designed to master English grammar (Present, Past, Future Tense) through gamified mechanics and interactive assessments.
+      </p>
+
+      <h3>MathApp</h3>
+      <p class="muted">Desktop Application | 2025</p>
+      <p>
+        A Java-based application for Discrete Mathematics featuring algorithm, probability, and arithmetic calculators with a modular GUI.
+      </p>
+
+      <h3>EduApp+ Prototype</h3>
+      <p class="muted">UI/UX Design Project | 2025</p>
+      <p>
+        A high-fidelity Figma prototype for an LMS platform integrating unique interfaces for teachers, students, and parents.
+      </p>
+    </section>
+  </div>
+
+  <div id="publications" class="tab">
+    <section>
+      <h2>Selected Publications</h2>
+
+      <p>
+        Rizki Hikmawan, Mumu Komaro, Ayi Suherman, & <strong>Ayu P. Sari</strong> (2025).
+        <em>Validity and Reliability of Computational Thinking Scales for Undergraduate Students: Indonesian Adaptation.</em>
+        Didaktika: Jurnal Kependidikan, 14(3), 5535-5546.
+      </p>
+
+      <p>
+        <strong>Ayu P. Sari</strong>, M. Akda Barri, Rizki Hikmawan, & Suprih Widodo (2025).
+        <em>Transforming Learning Engagement through Hybridized Digital and Traditional Assessment Practices in the Assessment as Learning Framework.</em>
+        Proceedings of ICETI 2025. <strong>[Awarded Honorable Presenter]</strong>.
+      </p>
+    </section>
+  </div>
+
+  <div id="cv" class="tab">
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Programming</h3>
+          <p>Python, JavaScript, Java, C, Lua, MySQL</p>
+        </div>
+        <div>
+          <h3>Design & Research</h3>
+          <p>UI/UX Design (Figma), UX Research, Learning Analytics, LMS Development</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul>
+        <li>Gamification Learning in 21st Century (TÜV Rheinland)</li>
+        <li>MTCNA (Mikrotik Certified Network Associate)</li>
+        <li>Certified Apple Teacher</li>
+        <li>ACA - Cloud Computing (Alibaba Cloud)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Curriculum Vitae</h2>
+      <div class="cv-box">
+        <p><strong>Complete Academic Record</strong></p>
+        <p class="muted">Last updated: February 2036</p>
+        <button class="btn" onclick="alert('Link to CV PDF would go here')">Download CV (PDF)</button>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Ayu P Sari | Built with passion for Education & Technology.
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll(".tab-btn");
+  const tabs = document.querySelectorAll(".tab");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      tabs.forEach(t => t.classList.remove("active"));
+
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+      window.scrollTo(0, 0);
+    });
+  });
+</script>
+
+</body>
+</html>
