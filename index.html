@@ -1,336 +1,659 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ayu P Sari | Educational Technology & HCI Researcher</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayu Permata Sari | Educational Technology Researcher</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
-      background: #ffffff;
-      color: #111827;
-      line-height: 1.7;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: 0.3s; }
-    a:hover { border-bottom: 1px solid #111827; }
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --accent: #004f90;
+            --surface: #f9fafb;
+            --badge-bg: #eef2ff;
+            --badge-text: #1e40af;
+        }
 
-    header { border-bottom: 1px solid #e5e7eb; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; scroll-behavior: smooth; }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
 
-    header .container {
-      padding-top: 64px;
-      padding-bottom: 48px;
-    }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; width: 100%; }
 
-    h1 { font-size: 3rem; font-weight: 300; margin-bottom: 12px; }
-    h2 { font-size: 1.6rem; font-weight: 400; margin-bottom: 24px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
-    h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; margin-top: 24px; }
+        /* NAVIGATION */
+        header { border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 100; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; gap: 1rem; }
+        .nav-brand { font-weight: 700; font-size: 1.05rem; cursor: pointer; letter-spacing: -0.02em; white-space: nowrap; }
+        .nav-links { display: flex; gap: 1.35rem; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); flex-wrap: wrap; justify-content: center; }
+        .nav-link { cursor: pointer; transition: color 0.2s; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+        .nav-link:hover, .nav-link.active { color: var(--text-primary); border-bottom: 2px solid var(--text-primary); }
 
-    p { margin-bottom: 14px; color: #374151; }
+        main { flex: 1; }
+        section { display: none; padding: 2.75rem 0 3.5rem; animation: fadeIn 0.35s ease; }
+        section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .subtitle {
-      font-size: 1.1rem;
-      color: #6b7280;
-      margin-bottom: 24px;
-    }
+        /* HOME HERO */
+        .profile-hero { display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 3rem; }
+        .profile-img-container { flex-shrink: 0; width: 205px; height: 205px; background: var(--surface); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; }
+        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      font-size: 0.95rem;
-      color: #4b5563;
-    }
+        .about-brief h1 { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.35rem; line-height: 1.15; }
+        .role-subtitle { font-size: 0.92rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
+        .about-text { font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 0.8rem; text-align: justify; }
 
-    nav { border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; background: white; z-index: 10; }
+        .inline-link { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(0, 79, 144, 0.35); transition: border-color 0.2s, opacity 0.2s; }
+        .inline-link:hover { opacity: 0.85; border-bottom-color: var(--accent); }
 
-    nav .container {
-      display: flex;
-      gap: 40px;
-    }
+        .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); color: #6b7280; font-size: 0.78rem; font-weight: 600; text-align: center; padding: 1rem; }
+        .img-placeholder i { font-size: 1.65rem; color: var(--accent); }
 
-    nav button {
-      background: none;
-      border: none;
-      padding: 18px 0;
-      font-size: 1rem;
-      cursor: pointer;
-      color: #6b7280;
-      border-bottom: 2px solid transparent;
-      transition: 0.3s;
-    }
+        /* HEADINGS */
+        .section-header { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.5rem; border-bottom: 2px solid var(--text-primary); display: inline-block; padding-bottom: 4px; }
+        .subsection-header { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 2.25rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
 
-    nav button.active {
-      color: #111827;
-      border-bottom: 2px solid #111827;
-    }
+        /* RECOGNITION */
+        .recognition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 0.5rem; }
+        .news-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+        .news-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+        .news-img { width: 100%; height: 140px; background: #eaeaea; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #888; border-bottom: 1px solid var(--border); overflow: hidden; }
+        .news-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .news-content { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
+        .news-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.4rem; display: block; }
+        .news-title { font-size: 0.94rem; font-weight: 700; line-height: 1.38; color: var(--text-primary); margin-bottom: 0.4rem; }
+        .news-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
 
-    main { padding: 64px 0; }
-    section { margin-bottom: 64px; }
+        /* FILTER PILLS */
+        .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+        .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+        .filter-btn:hover { border-color: var(--text-primary); color: var(--text-primary); }
+        .filter-btn.active { background: var(--text-primary); color: #ffffff; border-color: var(--text-primary); }
 
-    .muted { color: #6b7280; font-size: 0.95rem; margin-top: -4px; margin-bottom: 8px; }
+        /* EXPERIENCE */
+        .item-row { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+        .item-row:last-child { border-bottom: none; }
+        .item-row.hidden { display: none; }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.35rem; }
+        .item-title { font-size: 1.06rem; font-weight: 700; color: var(--text-primary); }
+        .item-date { font-size: 0.83rem; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+        .item-subtitle { font-size: 0.89rem; font-weight: 600; color: var(--accent); margin-bottom: 0.6rem; }
+        .item-desc { font-size: 0.89rem; color: var(--text-secondary); padding-left: 1.1rem; }
+        .item-desc li { margin-bottom: 0.35rem; }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
+        /* PROJECTS */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .project-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+        .project-img-box { width: 100%; height: 185px; background: #eaeaea; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .project-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .project-info { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; }
+        .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+        .project-date { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+        .project-summary { font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.65rem; line-height: 1.52; flex: 1; }
+        .project-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+        .project-link:hover { text-decoration: underline; }
 
-    .tag {
-      background: #f3f4f6;
-      padding: 4px 12px;
-      border-radius: 15px;
-      font-size: 0.85rem;
-      color: #374151;
-    }
+        /* PUBLICATIONS & SERVICES */
+        .pub-group.hidden { display: none; }
+        .pub-item { font-size: 0.92rem; margin-bottom: 1.35rem; padding-left: 1rem; border-left: 2px solid var(--text-primary); line-height: 1.58; }
+        .pub-meta-row { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.45rem; }
+        .pub-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .pub-badge.green { background: #ecfdf5; color: #047857; }
+        .pub-contribution { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.45rem; display: block; background: var(--surface); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border); }
 
-    .cv-box {
-      border: 1px solid #e5e7eb;
-      padding: 32px;
-      text-align: center;
-    }
+        /* CV SECTION */
+        .cv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2.75rem 2rem; text-align: center; }
+        .cv-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .download-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--text-primary); color: #fff; padding: 0.75rem 1.4rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: background 0.2s; }
+        .download-btn:hover { background: #374151; }
+        .download-btn.secondary { background: #fff; color: var(--text-primary); border: 1px solid var(--border); }
+        .download-btn.secondary:hover { background: #f3f4f6; }
 
-    .btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 12px 24px;
-      background: #111827;
-      color: white;
-      font-size: 0.95rem;
-      border-radius: 4px;
-    }
+        /* FOOTER */
+        footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: auto; font-size: 0.84rem; color: var(--text-secondary); }
+        .footer-flex { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
-    footer {
-      border-top: 1px solid #e5e7eb;
-      margin-top: 80px;
-    }
-
-    footer .container {
-      padding: 32px;
-      font-size: 0.9rem;
-      color: #6b7280;
-    }
-
-    .tab { display: none; }
-    .tab.active { display: block; }
-
-    ul { padding-left: 1.2rem; }
-    li { margin-bottom: 8px; }
-  </style>
+        @media (max-width: 768px) {
+            .profile-hero { flex-direction: column; text-align: center; align-items: center; }
+            .about-text { text-align: left; }
+            .item-header { flex-direction: column; gap: 0.2rem; align-items: flex-start; }
+            .nav-brand { display: none; }
+            .nav-container { justify-content: center; }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-  <div class="container">
-    <h1>Ayu P Sari</h1>
-    <div class="subtitle">
-      Computer Science Education | EdTech Developer | Gamification Researcher
-    </div>
-    <div class="contact">
-      <a href="mailto:ayupermatasari234@gmail.com">ayupermatasari234@gmail.com</a>
-      <a href="https://linkedin.com/in/ayuprmts" target="_blank">LinkedIn</a>
-      <span>Purwakarta, Indonesia</span>
-    </div>
-  </div>
-</header>
-
-<nav>
-  <div class="container">
-    <button class="tab-btn active" data-tab="about">About</button>
-    <button class="tab-btn" data-tab="research">Research & Experience</button>
-    <button class="tab-btn" data-tab="projects">Projects</button>
-    <button class="tab-btn" data-tab="publications">Publications</button>
-    <button class="tab-btn" data-tab="cv">CV & Skills</button>
-  </div>
-</nav>
-
-<main class="container">
-
-  <div id="about" class="tab active">
-    <section>
-      <p>
-        I am a Bachelor of Education student in Information Systems and Technology at the <strong>Indonesia University of Education (UPI)</strong>. My focus lies at the intersection of Human-Computer Interaction (HCI) and pedagogy, specifically in the design and evaluation of gamified learning systems.
-      </p>
-      <p>
-        With a GPA of <strong>3.72/4.00</strong>, I have balanced academic excellence with practical experience in educational game development and international research training. I am passionate about how artificial intelligence and gamification can be leveraged to improve learner engagement and computational thinking.
-      </p>
-    </section>
-
-    <section>
-      <h2>Research Interests</h2>
-      <div class="tags">
-        <span class="tag">Computer Science Education (CSEDU)</span>
-        <span class="tag">Educational AI</span>
-        <span class="tag">Gamification & Game-Based Learning</span>
-        <span class="tag">HCI for Educational Technology</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>Education</h2>
-      <p><strong>B.Ed. in Information Systems and Technology</strong></p>
-      <p class="muted">Indonesia University of Education (UPI) | 2023 – 2027 (Expected)</p>
-      <ul>
-        <li>GPA: 3.72 / 4.00</li>
-        <li>Ranked 4th University in Indonesia for Computer Science & HCI</li>
-        <li>Relevant Coursework: HCI, Interactive Multimedia, Internet Programming, Software Engineering.</li>
-      </ul>
-    </section>
-  </div>
-
-  <div id="research" class="tab">
-    <section>
-      <h2>Research Experience</h2>
-
-      <h3>SYAIR Program – Research Trainee</h3>
-      <p class="muted">University of Chicago (Remote) | Aug 2025 – Jan 2026</p>
-      <p>
-        Selected as one of the top 50 student researchers nationally under Prof. Haryadi Gunawi.
-      </p>
-      <ul>
-        <li>Reviewed 40+ papers from leading CSEDU conferences (AIED, SIGCSE, ICER).</li>
-        <li>Reproduced 5+ research articles in AI-assisted learning for Indonesian contexts.</li>
-        <li>Synthesized methodological patterns to inform future research directions in EdTech.</li>
-      </ul>
-
-      <h3>Research Assistant</h3>
-      <p class="muted">Indonesia University of Education | Mar 2025 – Nov 2025</p>
-      <ul>
-        <li>Supported projects in educational technology and learning analytics.</li>
-        <li>Validated Computational Thinking instruments through empirical procedures.</li>
-      </ul>
-
-      <h2>Work Experience</h2>
-      
-      <h3>Tutor Roblox Game Development</h3>
-      <p class="muted">Kodland | Aug 2024 – Present</p>
-      <ul>
-        <li>Delivering structured sessions on Lua scripting and game mechanics.</li>
-        <li>Fostering computational thinking and creativity in young learners.</li>
-      </ul>
-
-      <h3>Book Developer</h3>
-      <p class="muted">UPI x Axioo LMS UpMySkill | May 2025 – Jan 2026</p>
-      <ul>
-        <li>Led conceptualization of technology-oriented academic book frameworks.</li>
-        <li>Designed content architecture to ensure pedagogical effectiveness.</li>
-      </ul>
-    </section>
-  </div>
-
-  <div id="projects" class="tab">
-    <section>
-      <h2>Selected Systems & Projects</h2>
-
-      <h3>Mission Grammar: Save the Kingdom</h3>
-      <p class="muted">Unity Game Developer | 2025</p>
-      <p>
-        A 2D platformer educational game designed to master English grammar (Present, Past, Future Tense) through gamified mechanics and interactive assessments.
-      </p>
-
-      <h3>MathApp</h3>
-      <p class="muted">Desktop Application | 2025</p>
-      <p>
-        A Java-based application for Discrete Mathematics featuring algorithm, probability, and arithmetic calculators with a modular GUI.
-      </p>
-
-      <h3>EduApp+ Prototype</h3>
-      <p class="muted">UI/UX Design Project | 2025</p>
-      <p>
-        A high-fidelity Figma prototype for an LMS platform integrating unique interfaces for teachers, students, and parents.
-      </p>
-    </section>
-  </div>
-
-  <div id="publications" class="tab">
-    <section>
-      <h2>Selected Publications</h2>
-
-      <p>
-        Rizki Hikmawan, Mumu Komaro, Ayi Suherman, & <strong>Ayu P. Sari</strong> (2025).
-        <em>Validity and Reliability of Computational Thinking Scales for Undergraduate Students: Indonesian Adaptation.</em>
-        Didaktika: Jurnal Kependidikan, 14(3), 5535-5546.
-      </p>
-
-      <p>
-        <strong>Ayu P. Sari</strong>, M. Akda Barri, Rizki Hikmawan, & Suprih Widodo (2025).
-        <em>Transforming Learning Engagement through Hybridized Digital and Traditional Assessment Practices in the Assessment as Learning Framework.</em>
-        Proceedings of ICETI 2025. <strong>[Awarded Honorable Presenter]</strong>.
-      </p>
-    </section>
-  </div>
-
-  <div id="cv" class="tab">
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="grid-2">
-        <div>
-          <h3>Programming</h3>
-          <p>Python, JavaScript, Java, C, Lua, MySQL</p>
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-brand" onclick="showSection('home')">Ayu P. Sari</div>
+                <div class="nav-links">
+                    <span class="nav-link active" onclick="showSection('home')">Home</span>
+                    <span class="nav-link" onclick="showSection('experience')">Experience</span>
+                    <span class="nav-link" onclick="showSection('projects')">Projects</span>
+                    <span class="nav-link" onclick="showSection('publications')">Publications</span>
+                    <span class="nav-link" onclick="showSection('cv')">CV</span>
+                </div>
+            </div>
         </div>
-        <div>
-          <h3>Design & Research</h3>
-          <p>UI/UX Design (Figma), UX Research, Learning Analytics, LMS Development</p>
+    </header>
+
+    <main class="container">
+
+        <!-- HOME -->
+        <section id="home" class="active">
+            <div class="profile-hero">
+                <div class="profile-img-container">
+                    <img src="images/pp.png" alt="Ayu Permata Sari" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-placeholder" style="display:none;">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Add photo: images/pp.png</span>
+                    </div>
+                </div>
+                <div class="about-brief">
+                    <h1>Ayu Permata Sari</h1>
+                    <div class="role-subtitle">B.Ed. Candidate in Information Systems &amp; Technology &middot; Educational Technology Researcher</div>
+                    <p class="about-text">
+                        Hello! I am a final-year undergraduate student in Information Systems and Technology Education (PSTI) at <strong>Universitas Pendidikan Indonesia (UPI), Purwakarta</strong> (GPA 3.72/4.00), having completed all coursework and my final article defense (Jul 2026), scheduled for Graduation Wave 2 in 2027. My research explores Educational Technology, AI in Education, and technology acceptance modeling under article advisor <a href="https://scholar.google.com/citations?user=f2CeMUMAAAAJ" target="_blank" class="inline-link">Dr. Rizki Hikmawan, M.Pd.</a>, alongside advising from <a href="https://scholar.google.com/citations?user=EOVUYkEAAAAJ" target="_blank" class="inline-link">Assoc. Prof. Nuur Wachid Abdul Majid</a> and <a href="https://scholar.google.com/citations?user=P-awTsUAAAAJ" target="_blank" class="inline-link">Assoc. Prof. Suprih Widodo</a>, as well as remote systems and AI research training under <a href="https://people.cs.uchicago.edu/~haryadi/" target="_blank" class="inline-link">Prof. Haryadi Gunawi</a> (University of Chicago).
+                    </p>
+                    <p class="about-text">
+                        In teaching and academic service, I serve as <strong>Executive Editor (Editor Pelaksana)</strong> of <em>INTEGRATED Journal</em> (Prodi PSTI UPI), a remote <strong>Coding &amp; Game Development Tutor</strong> at Kodland (teaching Roblox Studio to 100+ Indonesian and international APAC learners), and a full-time <strong>Homeroom Teacher</strong> at SD Islam Panji Nusantara.
+                    </p>
+                    <p class="about-text">
+                        <strong>Research Interests:</strong> Educational Technology, Computer Science Education (CSEDU), Artificial Intelligence in Education, Technology Acceptance Modeling (CB-SEM), Gamification and Game-Based Learning, and Human&ndash;Computer Interaction (HCI).
+                    </p>
+                    <p class="about-text">
+                        Find my complete academic record in <a href="#cv" onclick="showSection('cv'); return false;" class="inline-link">[Curriculum Vitae]</a>.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="section-header">Highlights &amp; Recognition</h2>
+            <div class="recognition-grid">
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="images/teaching-panji.png" alt="Homeroom Teacher SD Islam Panji Nusantara" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-chalkboard-user"></i><span>Homeroom Teacher</span></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-label">Teaching &middot; Jul 2026 &ndash; Present</span>
+                        <h3 class="news-title">Full-Time Homeroom Teacher (Grade 1A) &ndash; SD Islam Panji Nusantara</h3>
+                        <p class="news-desc">Teaching IPAS and Bahasa Indonesia, managing daily assessments and parent communication, and serving as PIC for Program LENTERA &amp; Cultures Day.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="images/teaching-kodland.png" alt="Coding & Game Development Tutor Kodland" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-laptop-code"></i><span>Roblox Coding Tutor</span></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-label">Teaching &middot; Aug 2024 &ndash; Present</span>
+                        <h3 class="news-title">Coding &amp; Game Development Tutor (Remote) &ndash; Kodland</h3>
+                        <p class="news-desc">Guided 100+ Indonesian (WIB) and international APAC learners (ages 8&ndash;12) in Roblox Studio (Lua) game development and computational thinking.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="images/teaching-upi.png" alt="Teaching Assistant Digital Literacy UPI" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-person-chalkboard"></i><span>Teaching Assistant</span></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-label">Higher Ed Teaching &middot; Aug &ndash; Nov 2025</span>
+                        <h3 class="news-title">Teaching Assistant &ndash; Digital Literacy Course, UPI</h3>
+                        <p class="news-desc">Assisted curriculum delivery and designed instructional materials and presentation guides for 50+ undergraduate students.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="images/syair.png" alt="SYAIR Training Program" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-graduation-cap"></i><span>SYAIR Research Trainee</span></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-label">Selection &middot; 2025&ndash;2026</span>
+                        <h3 class="news-title">Top 50 Mentee &ndash; SYAIR Training Program (Remote)</h3>
+                        <p class="news-desc">Selected among 50 student researchers nationally for intensive CS &amp; AI research training under Prof. Haryadi Gunawi (University of Chicago).</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="images/jetlc-joive.png" alt="Publications 2026" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-book-open"></i><span>Scopus Q1 &amp; SINTA 2/3</span></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-label">Publications &middot; 2025&ndash;2026</span>
+                        <h3 class="news-title">7+ Journal Articles &amp; 4 International Conferences</h3>
+                        <p class="news-desc">First author in <em>JOIVE</em> (CB-SEM, Roblox Studio) and <em>INVOTEC</em>; co-author in <em>JETLC</em> (Scopus Q1), <em>e-Saintika</em> (SINTA 2), <em>JAIC</em>, and <em>IJIE</em>.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="images/iceti.png" alt="ICETI Honorable Presenter" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-award"></i><span>Honorable Presenter</span></div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-label">Conference Award &middot; 2025</span>
+                        <h3 class="news-title">Honorable Presenter &ndash; ICETI 2nd (2025)</h3>
+                        <p class="news-desc">Recognized for presenting hybridized digital and traditional assessment research in the Assessment-as-Learning framework.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience">
+            <h2 class="section-header">Research, Teaching &amp; Work Experience</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterExp('all', this)">All (10)</button>
+                <button class="filter-btn" onclick="filterExp('research', this)">Research (4)</button>
+                <button class="filter-btn" onclick="filterExp('work', this)">Teaching &amp; Industry (4)</button>
+                <button class="filter-btn" onclick="filterExp('org', this)">Organizations (2)</button>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Book Developer &ndash; MatematikAI</div>
+                    <div class="item-date">Jan 2026 &ndash; Nov 2026</div>
+                </div>
+                <div class="item-subtitle">Educational Technology Book Project</div>
+                <ul class="item-desc">
+                    <li><em>Add verified chapter/module scope and pedagogical outcomes from your MatematikAI project.</em></li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Research Scholar (Remote), SYAIR Training Program</div>
+                    <div class="item-date">Aug 2025 &ndash; Jan 2026</div>
+                </div>
+                <div class="item-subtitle">University of Chicago (Instructor: Prof. Haryadi Gunawi)</div>
+                <ul class="item-desc">
+                    <li>Selected into a national cohort of 50 undergraduate student researchers for intensive systems and AI research training.</li>
+                    <li>Covered 500+ pages across 40+ leading CSEDU articles (ACM SIGCSE, AIED, ICER, Koli Calling) and critically assessed 20+ presentation videos.</li>
+                    <li>Examined public datasets/artifacts and completed 5+ reproducibility studies in AI-assisted learning and educational UX for Indonesian contexts.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Book Developer (9-Month Project)</div>
+                    <div class="item-date">May 2025 &ndash; Jan 2026</div>
+                </div>
+                <div class="item-subtitle">Indonesia University of Education &ndash; Collaboration with Axioo LMS UpMySkill</div>
+                <ul class="item-desc">
+                    <li>Developed technology-oriented academic and professional books up to 60 pages in length.</li>
+                    <li>Led learning objectives, content architecture, and pedagogical information flow across chapters.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Research Assistant</div>
+                    <div class="item-date">Mar 2025 &ndash; Nov 2025</div>
+                </div>
+                <div class="item-subtitle">Indonesia University of Education</div>
+                <ul class="item-desc">
+                    <li>Supported educational technology and learning analytics research projects.</li>
+                    <li>Ensured validity and reliability of Computational Thinking instruments through systematic empirical procedures.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Full-Time Homeroom Teacher (Grade 1A)</div>
+                    <div class="item-date">Jul 2026 &ndash; Present</div>
+                </div>
+                <div class="item-subtitle">SD Islam Panji Nusantara, Kabupaten Tangerang</div>
+                <ul class="item-desc">
+                    <li>Teach Science &amp; Social Studies (IPAS) and Bahasa Indonesia, manage daily classroom assessments and parent communications.</li>
+                    <li>Serve as Person-in-Charge for major school events including Program LENTERA and Cultures Day.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Coding &amp; Game Development Tutor (Remote)</div>
+                    <div class="item-date">Aug 2024 &ndash; Present</div>
+                </div>
+                <div class="item-subtitle">Kodland &middot; Roblox Game Development (Indonesia &amp; APAC Cohorts)</div>
+                <ul class="item-desc">
+                    <li>Deliver structured Roblox Studio programming (Lua) and game mechanics sessions in Indonesian (WIB) and English (international APAC cohort, ages 8&ndash;12).</li>
+                    <li>Guided <strong>100+ students</strong> in building interactive games to strengthen computational thinking, creativity, and problem-solving skills.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Teaching Assistant &ndash; Digital Literacy Course</div>
+                    <div class="item-date">Aug 2025 &ndash; Nov 2025</div>
+                </div>
+                <div class="item-subtitle">Indonesia University of Education</div>
+                <ul class="item-desc">
+                    <li>Assisted curriculum delivery for <strong>50+ undergraduate students</strong> and designed instructional materials and presentation guides to improve comprehension.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Internship Content Designer</div>
+                    <div class="item-date">Mar 2024 &ndash; Jun 2024</div>
+                </div>
+                <div class="item-subtitle">Pojok MejaKursi (PMK)</div>
+                <ul class="item-desc">
+                    <li>Completed a three-month illustration and graphic design internship, producing <strong>30+ visual assets</strong> in Figma based on structured design briefs.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="org">
+                <div class="item-header">
+                    <div class="item-title">Treasurer Department Staff &ndash; Student Advocacy &amp; Welfare</div>
+                    <div class="item-date">Feb 2024 &ndash; Nov 2024</div>
+                </div>
+                <div class="item-subtitle">HIMA PSTI, Indonesia University of Education</div>
+                <ul class="item-desc">
+                    <li>Managed budgeting, fund allocation, cash flow, and accountability reports for 5 major organizational programs within a single term.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="org">
+                <div class="item-header">
+                    <div class="item-title">Active Member &ndash; Web Development &amp; Learning Analytics</div>
+                    <div class="item-date">Nov 2023 &ndash; Jun 2024</div>
+                </div>
+                <div class="item-subtitle">Google Developer Student Club (GDSC) UPI</div>
+                <ul class="item-desc">
+                    <li>Participated in hands-on workshops and collaborative peer learning focused on web development, quantitative data analysis, and software engineering.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h2 class="section-header">Selected Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="images/arka.png" alt="ARKA Learning Platform" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-puzzle-piece"></i><span>Placeholder: images/arka.png</span></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">ARKA Learning Platform</div>
+                                <div class="item-subtitle">Educational Game Developer</div>
+                            </div>
+                            <span class="project-date">Sep 2026 &ndash; Present</span>
+                        </div>
+                        <p class="project-summary">Engineered multiplayer educational game mechanics featuring adaptive grid scaling (6&times;6 to 10&times;10 based on question count) and instant mutual halt via single-modal mutex lock for real-time quiz synchronization.</p>
+                        <a href="https://www.arkagame.web.id/" target="_blank" class="project-link">Visit ARKA <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="images/mission-grammar.png" alt="Mission Grammar Unity Game" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-gamepad"></i><span>Placeholder: images/mission-grammar.png</span></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">Mission Grammar: Save the Kingdom</div>
+                                <div class="item-subtitle">Unity Game Developer</div>
+                            </div>
+                            <span class="project-date">Sep &ndash; Dec 2025</span>
+                        </div>
+                        <p class="project-summary">Designed a 2D gamified platformer supporting English grammar mastery (Present, Past, and Future Tense) with interactive levels, automated feedback, and approximately 750 lines of C# in Unity.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="images/mathapp.png" alt="MathApp Desktop Application" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-calculator"></i><span>Placeholder: images/mathapp.png</span></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">MathApp</div>
+                                <div class="item-subtitle">Desktop Application Developer</div>
+                            </div>
+                            <span class="project-date">May &ndash; Jun 2025</span>
+                        </div>
+                        <p class="project-summary">Developed a Java discrete-mathematics desktop application (NetBeans IDE, 500+ LOC backend, packaged EXE) featuring modular algorithm, probability, and arithmetic calculators.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="images/eduapp.png" alt="EduApp+ Prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;"><i class="fa-solid fa-mobile-screen"></i><span>Placeholder: images/eduapp.png</span></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">EduApp+</div>
+                                <div class="item-subtitle">UI/UX &amp; Application Prototype</div>
+                            </div>
+                            <span class="project-date">Apr &ndash; Jun 2025</span>
+                        </div>
+                        <p class="project-summary">Designed a high-fidelity Figma LMS-style prototype integrating teacher, student, and parent roles; evaluated with the System Usability Scale (SUS) achieving a score of <strong>85</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLICATIONS & SERVICES -->
+        <section id="publications">
+            <h2 class="section-header">Publications, Conferences &amp; Services</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterPub('all', this)">All</button>
+                <button class="filter-btn" onclick="filterPub('journals', this)">Journal Articles (8)</button>
+                <button class="filter-btn" onclick="filterPub('conferences', this)">Conferences (4)</button>
+                <button class="filter-btn" onclick="filterPub('services', this)">Editorial Service (1)</button>
+            </div>
+
+            <div class="pub-group" data-pub="journals">
+                <h3 class="subsection-header"><i class="fa-solid fa-book-open"></i> Journal Publications &amp; Manuscripts</h3>
+
+                <div class="pub-item">
+                    Suprih Widodo, M. Akda Barri, <strong>Ayu P. Sari</strong>, Hapizah, Intan S. Rufiana, Sumarni, Zuriani Mustaffa (2026). Integrating Artificial Intelligence and Science Education to Support Computational Thinking: A Multi-Model Benchmarking Study in Primary Numeracy. <em>Journal of Educational Technology and Learning Creativity (JETLC), 4(1)</em>.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge">Scopus Q1</span>
+                        <a href="https://doi.org/10.37251/jetlc.v4i1.3397" target="_blank" class="inline-link">DOI: 10.37251/jetlc.v4i1.3397</a>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    <strong>Ayu P. Sari</strong>, Rizki Hikmawan (2026). Instructors&rsquo; Acceptance of Roblox Studio for Informatics Education: An Extended TAM with Perceived Risk. <em>Journal of Informatics and Vocational Education (JOIVE)</em>, Jul 2026.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge green">First Author</span>
+                        <span class="pub-badge">SINTA 3</span>
+                        <a href="https://journal.uns.ac.id/index.php/joive/article/view/3349/1715" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                    <span class="pub-contribution">Extended TAM empirical study using CB-SEM (<code>lavaan</code> in RStudio, <em>N</em> = 125).</span>
+                </div>
+
+                <div class="pub-item">
+                    <strong>Ayu P. Sari</strong>, M. Akda Barri, Rizki Hikmawan, Haruki Miyahara (2026). Hybrid Digital and Traditional Assessments in the Assessment-as-Learning Framework. <em>INVOTEC, 22(1)</em>, 31&ndash;43.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge green">First Author</span>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    M. Akda Barri, <strong>Ayu P. Sari</strong>, Suprih Widodo (2026). Reducing Cognitive Load in Micro-School Systems through Frugal Interaction Design. <em>Journal of Applied Informatics and Computing (JAIC), 10(3)</em>, 2305&ndash;2312.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge">SINTA 3</span>
+                        <a href="https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/12705" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    M. Akda Barri, Reisa A. Sodikin, Nuur Wachid Abdul Majid, <strong>Ayu P. Sari</strong> (2026). Beyond &lsquo;Game Over&rsquo;: Engineering a Failure-Free FSM Architecture for Emotion Regulation in Serious Games. <em>Indonesian Journal of Informatics Education (IJIE)</em>.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge">SINTA 3</span>
+                        <a href="https://jurnal.uns.ac.id/ijie/article/view/116761" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    Nuur Wachid Abdul Majid, M. Akda Barri, <strong>Ayu P. Sari</strong>, Reisa A. Sodikin, M. Nor Azhari Azman, M. Jhon R. Prestoza (2026). Vocational Teachers&rsquo; Insights on Artificial Intelligence and Computational Thinking Integration. <em>Journal of Research and Education Studies: e-Saintika</em>.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge">SINTA 2</span>
+                        <a href="https://journal-center.litpam.com/index.php/e-Saintika/article/view/3660" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                </div>
+
+                <div class="pub-item">
+                    Rizki Hikmawan, Mumu Komaro, Ayi Suherman, <strong>Ayu P. Sari</strong> (2025). Validity and Reliability of Computational Thinking Scales for Undergraduate Students: Indonesian Adaptation. <em>Didaktika: Jurnal Kependidikan, 14(3)</em>, 5535&ndash;5546.
+                    <div class="pub-meta-row">
+                        <a href="https://jurnaldidaktika.org/contents/article/view/2910" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                    <span class="pub-contribution">[Contribution: 27% &ndash; Conducted quantitative data analysis on Computational Thinking Scales metrics.]</span>
+                </div>
+
+                <div class="pub-item">
+                    <em>Manuscript in Preparation (2026):</em> <strong>Ayu P. Sari</strong>, M. Akda Barri. Job Demands, Role Overload, and Teacher Multitasking in Primary and Secondary Education: A Systematic Literature Review of Occupational Well-Being (targeting <em>Pedagogika</em>).
+                    <span class="pub-contribution">PRISMA 2020 5-stage gating (179 Scopus records &rarr; 24 studies), MMAT 2018 appraisal, VOSviewer v1.6.20 5-cluster bibliometric mapping.</span>
+                </div>
+            </div>
+
+            <div class="pub-group" data-pub="conferences">
+                <h3 class="subsection-header"><i class="fa-solid fa-microphone-lines"></i> International Conferences</h3>
+
+                <div class="pub-item">
+                    Suprih Widodo, M. Akda Barri, <strong>Ayu P. Sari</strong>, Hapizah, Intan S. Rufiana (2026). Architecting Socratic AI-Gamification for Inclusive Primary Numeracy: Empirical Cognitive Profiling, Sub-Second Dual-Tier LLM Routing, and Asynchronous Learning Analytics in the SNAG Platform. In <em>ISEIST, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    M. Akda Barri, Suprih Widodo, <strong>Ayu P. Sari</strong> (2026). Enhancing Computational Thinking through SNAG: A Smart Numeracy AI-Gamification Platform with Socratic Scaffolding. In <em>ICETI 3rd, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    Suprih Widodo, M. Akda Barri, Dian P. Sari, Haffiyan P. Pratama, <strong>Ayu P. Sari</strong> (2026). Integrating Adaptive Gamification into Elementary Mathematics: A Needs Analysis for the Next-Gen Math-Mastery Platform. In <em>IconMNS, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    <strong>Ayu P. Sari</strong>, M. Akda Barri, Rizki Hikmawan, Suprih Widodo (2025). Transforming Learning Engagement through Hybridized Digital and Traditional Assessment Practices in the Assessment-as-Learning Framework. In <em>ICETI 2nd, 2025</em>.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge green">First Author</span>
+                        <span class="pub-badge">Honorable Presenter</span>
+                        <a href="https://drive.google.com/file/d/1mKNzIxDN7Cz95fWM-ZloKJF7IcjDPTED/view?usp=sharing" target="_blank" class="inline-link">Paper Link</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pub-group" data-pub="services">
+                <h3 class="subsection-header"><i class="fa-solid fa-pen-nib"></i> Academic &amp; Editorial Service</h3>
+
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Executive Editor (Editor Pelaksana) &ndash; INTEGRATED Journal</div>
+                        <div class="item-date">Mar 2026 &ndash; Present</div>
+                    </div>
+                    <div class="item-subtitle">Journal of Information Technology and Vocational Education (Prodi PSTI UPI)</div>
+                    <ul class="item-desc">
+                        <li>Appointed under SK Rektor No. 2251/UN40/KP.06.00/2026 to co-lead a 10-member editorial team toward ARJUNA re-accreditation.</li>
+                        <li>Manage Open Journal Systems (OJS) review workflows, contributor dashboards, and automated Letter of Acceptance (LOA) generation via Google Apps Script.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CV -->
+        <section id="cv">
+            <h2 class="section-header">Curriculum Vitae</h2>
+            <div class="cv-card">
+                <h3>Complete Academic Record</h3>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Includes research training, 7 published journal articles, 1 SLR manuscript in preparation, 4 international conferences, and editorial service.</p>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.35rem;">Last updated: December 2026</p>
+                <div class="cv-actions">
+                    <a href="CV_Akademik_Ayu_Permata_Sari.pdf" target="_blank" class="download-btn">
+                        <i class="fa-solid fa-file-pdf"></i> Download Academic CV (PDF)
+                    </a>
+                    <a href="mailto:ayupermatasari234@gmail.com" class="download-btn secondary">
+                        <i class="fa-solid fa-envelope"></i> Contact via Email
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-flex">
+            <div>
+                <p>&copy; 2026 Ayu Permata Sari. All rights reserved.</p>
+                <p style="font-style: italic; font-weight: 400; margin-top: 0.2rem;">Last updated: December 2026</p>
+            </div>
+            <div style="display: flex; gap: 1rem; font-size: 1.2rem;">
+                <a href="mailto:ayupermatasari234@gmail.com" aria-label="Email" style="color: var(--text-secondary);"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://ayuprmts.github.io/personalweb/" target="_blank" aria-label="Website" style="color: var(--text-secondary);"><i class="fa-solid fa-globe"></i></a>
+                <a href="https://linkedin.com/in/ayuprmts" target="_blank" aria-label="LinkedIn" style="color: var(--text-secondary);"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/ayuprmts" target="_blank" aria-label="GitHub" style="color: var(--text-secondary);"><i class="fa-brands fa-github"></i></a>
+            </div>
         </div>
-      </div>
-    </section>
+    </footer>
 
-    <section>
-      <h2>Certifications</h2>
-      <ul>
-        <li>Gamification Learning in 21st Century (TÜV Rheinland)</li>
-        <li>MTCNA (Mikrotik Certified Network Associate)</li>
-        <li>Certified Apple Teacher</li>
-        <li>ACA - Cloud Computing (Alibaba Cloud)</li>
-      </ul>
-    </section>
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
 
-<section>
-  <h2>Curriculum Vitae</h2>
-  <div class="cv-box">
-    <p><strong>Complete Academic Record</strong></p>
-    <p class="muted">Last updated: February 2036 [cite: 1]</p>
-    <a href="https://drive.google.com/file/d/1pSEej2lK3jHwSe04YE4M6XiOq10_gwhP/view?usp=drive_link" 
-       class="btn" 
-       target="_blank">
-       Download CV (PDF)
-    </a>
-  </div>
-</section>
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                const handler = link.getAttribute('onclick') || '';
+                if (handler.includes("'" + sectionId + "'")) {
+                    link.classList.add('active');
+                }
+            });
+            window.scrollTo(0, 0);
+        }
 
-</main>
+        function filterExp(category, btn) {
+            document.querySelectorAll('#experience .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#experience .item-row').forEach(row => {
+                if (category === 'all' || row.dataset.cat === category) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
 
-<footer>
-  <div class="container">
-    © 2026 Ayu P Sari | Built with passion for Education & Technology.
-  </div>
-</footer>
-
-<script>
-  const buttons = document.querySelectorAll(".tab-btn");
-  const tabs = document.querySelectorAll(".tab");
-
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      buttons.forEach(b => b.classList.remove("active"));
-      tabs.forEach(t => t.classList.remove("active"));
-
-      btn.classList.add("active");
-      document.getElementById(btn.dataset.tab).classList.add("active");
-      window.scrollTo(0, 0);
-    });
-  });
-</script>
-
+        function filterPub(group, btn) {
+            document.querySelectorAll('#publications .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#publications .pub-group').forEach(el => {
+                if (group === 'all' || el.dataset.pub === group) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+    </script>
 </body>
 </html>
